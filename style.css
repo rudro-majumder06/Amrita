@@ -1,0 +1,232 @@
+/* General styles */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  /* Background */
+  section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url("https://i.ibb.co/p6yrpLGF/BACKGROUND.png") no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    padding: 2rem 1rem;
+  }
+  
+  /* Overlay for readability */
+  .overlay {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 2rem;
+    border-radius: 15px;
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Welcome section */
+  .welcome h1 {
+    font-size: 2rem;
+    color: #6b2c1b;
+  }
+  .welcome p {
+    margin-top: 0.5rem;
+  }
+  
+  .message {
+    margin: 1.5rem 0;
+  }
+  .bengali {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #8b0000;
+    margin-bottom: 1rem;
+  }
+  
+  .scroll-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.2rem;
+    background: #ffcc80;
+    border-radius: 25px;
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .scroll-btn:hover {
+    background: #ffb74d;
+  }
+  
+  /* Gallery */
+  .gallery {
+    flex-direction: column;
+  }
+  
+  .gallery h2 {
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+  }
+  
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+  }
+  
+  /* Image styling */
+  .photos img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #fff;
+    padding: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+  
+  .photos img:hover {
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+  }
+  
+  /* Stylish frames */
+  .frame1 img { border: 8px solid #ff9a8b; border-image: linear-gradient(45deg, #ff9a8b, #ff6a88, #ff99ac) 1; }
+  .frame2 img { border: 8px solid #6a11cb; border-image: linear-gradient(135deg, #6a11cb, #2575fc) 1; }
+  .frame3 img { border: 8px solid #11998e; border-image: linear-gradient(135deg, #11998e, #38ef7d) 1; }
+  .frame4 img { border: 8px solid #ff512f; border-image: linear-gradient(135deg, #ff512f, #dd2476) 1; }
+  
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    border-top: 2px solid #ffcc80;
+  }
+  
+  /* Feedback heading */
+  footer h3 {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    color: #6b2c1b;
+    font-size: 1.2rem;
+  }
+  
+  /* Form styling */
+  footer form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  
+  footer input, 
+  footer textarea {
+    width: 90%;
+    max-width: 400px;
+    padding: 0.8rem 1rem;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+  }
+  
+  footer textarea {
+    resize: vertical;
+  }
+  
+  footer button {
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    background: #ffcc80;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+  
+  footer button:hover {
+    background: #ffb74d;
+  }
+
+  #successMessage {
+    font-size: 1rem;
+    color: #6b2c1b;
+    font-weight: bold;
+  }
+  
+  
+  /* Responsive adjustments for small screens */
+  @media (max-width: 480px) {
+    footer input, footer textarea {
+      width: 95%;
+    }
+  }
+  
+  
+  /* Floating Hearts */
+  .heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+  }
+  
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    clip-path: polygon(50% 0%, 100% 35%, 75% 100%, 50% 75%, 25% 100%, 0% 35%);
+    animation: float 5s linear infinite;
+    opacity: 0.7;
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translateY(50vh) translateX(50px) rotate(180deg); }
+    100% { transform: translateY(-50px) translateX(100px) rotate(360deg); opacity: 0; }
+  }
+  
+  .heart:nth-child(1) { left: 10%; animation-duration: 4s; animation-delay: 0s; }
+  .heart:nth-child(2) { left: 30%; animation-duration: 5s; animation-delay: 1s; }
+  .heart:nth-child(3) { left: 50%; animation-duration: 6s; animation-delay: 2s; }
+  .heart:nth-child(4) { left: 70%; animation-duration: 4.5s; animation-delay: 0.5s; }
+  .heart:nth-child(5) { left: 90%; animation-duration: 5.5s; animation-delay: 1.5s; }
+  
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .overlay { padding: 1.5rem; max-width: 90%; }
+    .welcome h1 { font-size: 1.8rem; }
+    .message p, .bengali { font-size: 1rem; }
+    .scroll-btn { padding: 0.6rem 1rem; font-size: 0.9rem; }
+  }
+  
+  @media (max-width: 480px) {
+    .overlay { padding: 1rem; }
+    .welcome h1 { font-size: 1.5rem; }
+    .message p, .bengali { font-size: 0.9rem; }
+    .scroll-btn { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+    .photos { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+  }
+  

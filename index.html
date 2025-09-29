@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome Amtia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>  
+
+  <!-- Floating Hearts -->
+  <div class="heart-container">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+
+  <!-- Section 1: Welcome -->
+  <section class="welcome">
+    <div class="overlay">
+      <h1>Welcome to BHU</h1>                                                                 
+      <h1>🌸 Amrita 🌸</h1>
+      <p>✨ Congratulations ✨</p>
+
+      <div class="message">
+        <p class="bengali">"শুভ হোক তোমার নতুন পথচলা।"</p>
+        <p class="bengali">"চলে তো এসেছো এবার টেনশন টা একটু কমাও"</p>
+        <p>
+          Amrita, this new chapter will bring challenges, dreams, and many successes.  
+          Always believe in yourself and keep moving forward.  
+          Remember, I am always here for you, no matter what.
+        </p>
+      </div>
+      <a href="#gallery" class="scroll-btn">এটা কি দেখতো ↓</a>
+      
+    </div>
+  </section>
+
+  <!-- Section 2: Gallery -->
+  <section class="gallery" id="gallery">
+    <h2>🦚 আপনি অনেক সুন্দর 🦚</h2>
+    <div class="photos">
+      <div class="frame frame1"><img src="https://i.ibb.co/JVYpF6d/PICTURE-8.jpg" alt="Amtia 1"></div>
+      <div class="frame frame2"><img src="https://i.ibb.co/5g83B3j5/PICTURE-2.jpg" alt="Amtia 2"></div>
+      <div class="frame frame3"><img src="https://i.ibb.co/FdXkgFz/PICTURE-6.jpg" alt="Amtia 3"></div>
+      <div class="frame frame4"><img src="https://i.ibb.co/yBZWcLXb/PICTURE-3.jpg" alt="Amtia 4"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with care for Amrita </p>
+  
+    <h3>কিছু যদি বলতেন 💌</h3>
+    <form action="https://formspree.io/f/xjkaygrq" method="POST">
+      <input type="text" name="name" placeholder="গিফট পছন্দ হইছে?" required>
+      <textarea name="message" rows="4" placeholder="আরে বলেন বলেন 😊" required></textarea>
+      <button type="submit">Send 💌</button>
+    </form>
+    <p id="successMessage" style="display:none; color:#6b2c1b; margin-top:1rem; font-weight:bold;">
+        Thank you, I got your message! 💖
+      </p>
+  </footer>
+  <script>
+    const form = document.getElementById('feedbackForm');
+    const successMessage = document.getElementById('successMessage');
+  
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent default page reload
+  
+      const formData = new FormData(form);
+  
+      fetch("https://formspree.io/f/xjkaygrq", { // replace with your Formspree ID
+        method: "POST",
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      }).then(response => {
+        if (response.ok) {
+          form.style.display = 'none';          // hide the form
+          successMessage.style.display = 'block'; // show success message
+        } else {
+          alert("Oops! There was a problem. Please try again.");
+        }
+      }).catch(error => {
+        alert("Oops! There was a problem. Please try again.");
+      });
+    });
+  </script>
+  
+  
+  
+</body>
+</html>
